@@ -1,0 +1,273 @@
+/* Refined FAQ Section Styles */
+.faq-section {
+    padding: 120px 5%;
+    background-color: #151515;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
+
+.faq-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.42fr 0.58fr;
+    gap: 3rem; /* Reduced from 5rem */
+    align-items: start;
+}
+
+/* Left Column */
+.faq-left {
+    position: sticky;
+    top: 120px;
+}
+
+/* Left Column Header */
+.section-header-compact {
+    margin-bottom: 3.5rem;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 1.2rem;
+    display: block;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #ffffff;
+    max-width: 95%;
+}
+
+.section-title i {
+    color: var(--accent-color);
+    font-family: 'Poppins', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+}
+
+.faq-cta-image {
+    position: relative;
+    width: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    aspect-ratio: 16 / 12; /* Wider, more cinematic ratio matching reference */
+}
+
+.faq-cta-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Glassy Floating Card */
+.faq-floating-card {
+    position: absolute;
+    bottom: 2rem;
+    left: 10%;
+    right: 10%;
+    background: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 2rem;
+    border-radius: 24px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.faq-floating-card p {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Neon Pill Button */
+.pill-cta-btn {
+    background-color: #caff42;
+    color: #151515;
+    border: none;
+    padding: 0.6rem 0.6rem 0.6rem 1.8rem; /* Space for the circle */
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 10px 20px rgba(202, 255, 66, 0.2);
+    text-decoration: none;
+}
+
+.arrow-circle {
+    background-color: #151515;
+    color: #caff42;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.pill-cta-btn:hover {
+    background-color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+}
+
+.pill-cta-btn:hover .arrow-circle {
+    transform: rotate(-45deg);
+}
+
+/* Right Column: Card-based Accordion */
+.faq-card {
+    background-color: #1e1e1e;
+    padding: 2.5rem; /* Reduced from 3.5rem */
+    border-radius: 32px; /* Slightly tighter radius */
+    border: 1px solid #333333;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+}
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #333333;
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 0; /* Reduced from 2.2rem */
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.15rem; /* Reduced from 1.25rem */
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.q-num {
+    color: #ffffff; /* Brighter to match reference */
+    margin-right: 0.8rem; /* Tighter spacing */
+    font-weight: 700;
+    min-width: 20px;
+}
+
+.accordion-header span:nth-child(2) {
+    flex: 1;
+}
+
+.chevron {
+    font-size: 0.65rem; /* Smaller chevron */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: #ffffff; /* Brighter */
+    margin-left: 1.5rem;
+}
+
+.accordion-item.active .accordion-header {
+    color: #caff42;
+}
+
+.accordion-item.active .chevron {
+    transform: rotate(180deg);
+    color: #caff42;
+}
+
+/* Smooth Transition */
+.accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease-in-out;
+    overflow: hidden;
+}
+
+.accordion-item.active .accordion-content {
+    grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+    min-height: 0;
+    padding-bottom: 1.5rem; /* Reduced from 2.2rem */
+    color: #a0a0a0;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    padding-left: 2rem; /* Reduced from 2.8rem */
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .faq-container {
+        gap: 3rem;
+        grid-template-columns: 1fr;
+    }
+    
+    .faq-left {
+        position: static;
+        text-align: center;
+    }
+    
+    .faq-title {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 2.8rem;
+    }
+    
+    .faq-cta-image {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .faq-card {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .faq-section {
+        padding: 80px 5%;
+    }
+    
+    .faq-title {
+        font-size: 2.22rem;
+    }
+    
+    .accordion-header {
+        font-size: 1.1rem;
+    }
+    
+    .faq-floating-card {
+        padding: 1.2rem;
+        bottom: 1rem;
+        left: 5%;
+        right: 5%;
+    }
+    
+    .faq-floating-card p {
+        font-size: 1rem;
+    }
+}

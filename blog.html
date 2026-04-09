@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly Blog - Insights &amp; Tips</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/_sdk/element_sdk.js"></script>
+
+  <style>
+        /* Hero Section */
+        .hero-section {
+            width: 100%;
+            min-height: 60%;
+            padding: 10rem 5% 5rem;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(255, 107, 107, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #4ecdc4, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #b0b0b0;
+            margin-bottom: 3rem;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.2rem 3.5rem 1.2rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #4ecdc4, #44a5a5);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 5px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        /* Categories */
+        .categories-section {
+            width: 100%;
+            padding: 3rem 5%;
+            background: #0a0a0a;
+        }
+
+        .categories-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .categories-scroll {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scrollbar-width: none;
+        }
+
+        .categories-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-tag {
+            padding: 0.8rem 1.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: #b0b0b0;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-tag:hover, .category-tag.active {
+            background: rgba(78, 205, 196, 0.1);
+            border-color: #4ecdc4;
+            color: #4ecdc4;
+            transform: translateY(-3px);
+        }
+
+        /* Featured Article */
+        .featured-section {
+            width: 100%;
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.05), rgba(255, 230, 109, 0.05));
+        }
+
+        .featured-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            text-align: center;
+            color: #4ecdc4;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+        }
+
+        .featured-article {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .featured-article:hover {
+            border-color: #ff6b6b;
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.3);
+        }
+
+        .featured-image-wrapper {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .featured-article:hover .featured-image {
+            transform: scale(1.1);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .featured-content {
+            padding: 3rem 3rem 3rem 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-category {
+            color: #ffe66d;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .featured-title {
+            font-size: 2.5rem;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .featured-excerpt {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ecdc4, #44a5a5);
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(78, 205, 196, 0.5);
+        }
+
+        /* Articles Grid */
+        .articles-section {
+            width: 100%;
+            padding: 4rem 5%;
+            background: #0a0a0a;
+        }
+
+        .articles-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .article-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            border-color: #4ecdc4;
+            box-shadow: 0 20px 50px rgba(78, 205, 196, 0.3);
+        }
+
+        .article-image-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover .article-image {
+            transform: scale(1.1);
+        }
+
+        .article-content {
+            padding: 2rem;
+        }
+
+        .article-category {
+            color: #4ecdc4;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .article-title {
+            font-size: 1.5rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .article-excerpt {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-footer {
+            display: flex;
+            justify-content: center; position: relative;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4ecdc4, #ff6b6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .author-name {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+        }
+
+        .read-time {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            width: 100%;
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(255, 107, 107, 0.1));
+        }
+
+        .newsletter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #4ecdc4, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .newsletter-description {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1.2rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .newsletter-input::placeholder {
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #4ecdc4;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #4ecdc4;
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 5px 15px rgba(78, 205, 196, 0.3));
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 60%;
+            background: rgba(78, 205, 196, 0.1);
+            border: 0px solid rgba(78, 205, 196, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: rgba(78, 205, 196, 0.2);
+            border-color: #4ecdc4;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+        }
+
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+ </head>
+ <body>
+
+    <!-- Premium Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo-ring"></div>
+            <img src="images/logo.webp" alt="Stackly Logo" class="preloader-logo">
+        </div>
+    </div>
+    <header>
+        <a href="index.html" class="logo"><img src="images/logo.webp" alt="Stackly Logo"></a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle mobile menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </header>
+  <section class="hero-section">
+   <div class="hero-content">
+    <h1 class="hero-title" id="heroTitle">Real Estate Blog</h1>
+    <p class="hero-subtitle" id="heroSubtitle">Insights, Tips &amp; Market Trends</p>
+   </div>
+  
+  </section><!-- Featured Article -->
+  <section class="featured-section">
+   <div class="featured-container">
+    <div class="section-label">
+     ✨ FEATURED ARTICLE
+    </div>
+    <div class="featured-article">
+     <div class="featured-image-wrapper"><img src="images/1.webp" alt="Featured Article" class="featured-image" onerror="this.style.display='none'">
+      <div class="featured-badge">
+       Featured
+      </div>
+     </div>
+     <div class="featured-content">
+      <div class="featured-category">
+       BUYING GUIDE
+      </div>
+      <h2 class="featured-title" id="featuredTitle">The Ultimate Guide to Buying Your First Home in 2024</h2>
+      <p class="featured-excerpt">Buying your first home is one of the most significant financial decisions you'll make. This comprehensive guide walks you through every step of the process, from getting pre-approved for a mortgage to closing the deal and moving in.</p>
+      <div class="article-meta"><span>📅 Jan 15, 2024</span> <span>⏱️ 12 min read</span> <span>👁️ 15.2K views</span>
+      </div><a href="404-1.html" class="btn btn-primary">Read Full Article</a>
+     </div>
+    </div>
+   </div>
+  </section><!-- Articles Grid -->
+  <section class="articles-section">
+   <div class="articles-container">
+    <div class="section-label">
+     📚 RECENT ARTICLES
+    </div>
+    <div class="articles-grid"><!-- Article 1 -->
+     <div class="article-card">
+      <div class="article-image-wrapper"><img src="images/2.webp" alt="Article" class="article-image" onerror="this.style.display='none'">
+      </div>
+      <div class="article-content">
+       <div class="article-category">
+        MARKET TRENDS
+       </div>
+       <h3 class="article-title">Top 10 Real Estate Markets to Watch in 2024</h3>
+       <p class="article-excerpt">Discover the hottest real estate markets showing strong growth potential, low inventory, and high demand this year.</p>
+       <div class="article-footer">
+        <div class="author-info">
+         <div class="author-avatar">
+          👤
+         </div><span class="author-name">Sarah Chen</span>
+        </div><span class="read-time">8 min read</span>
+       </div>
+      </div>
+     </div><!-- Article 2 -->
+     <div class="article-card">
+      <div class="article-image-wrapper"><img src="images/3.webp" alt="Article" class="article-image" onerror="this.style.display='none'">
+      </div>
+      <div class="article-content">
+       <div class="article-category">
+        SELLING TIPS
+       </div>
+       <h3 class="article-title">How to Stage Your Home for a Quick Sale</h3>
+       <p class="article-excerpt">Professional staging tips that can increase your home's value and attract more buyers in today's competitive market.</p>
+       <div class="article-footer">
+        <div class="author-info">
+         <div class="author-avatar">
+          👤
+         </div><span class="author-name">Michael Rodriguez</span>
+        </div><span class="read-time">6 min read</span>
+       </div>
+      </div>
+     </div><!-- Article 3 -->
+     <div class="article-card">
+      <div class="article-image-wrapper"><img src="images/4.webp" alt="Article" class="article-image" onerror="this.style.display='none'">
+      </div>
+      <div class="article-content">
+       <div class="article-category">
+        INVESTMENT
+       </div>
+       <h3 class="article-title">Real Estate Investment Strategies for Beginners</h3>
+       <p class="article-excerpt">Learn proven investment strategies to build wealth through real estate, from rental properties to REITs.</p>
+       <div class="article-footer">
+        <div class="author-info">
+         <div class="author-avatar">
+          👤
+         </div><span class="author-name">James Mitchell</span>
+        </div><span class="read-time">10 min read</span>
+       </div>
+      </div>
+     </div><!-- Article 4 -->
+     <div class="article-card">
+      <div class="article-image-wrapper"><img src="images/5.webp" alt="Article" class="article-image" onerror="this.style.display='none'">
+      </div>
+      <div class="article-content">
+       <div class="article-category">
+        FINANCING
+       </div>
+       <h3 class="article-title">Understanding Mortgage Rates and How to Get the Best Deal</h3>
+       <p class="article-excerpt">Navigate the mortgage landscape with confidence. Learn how rates work and strategies to secure the lowest rate possible.</p>
+       <div class="article-footer">
+        <div class="author-info">
+         <div class="author-avatar">
+          👤
+         </div><span class="author-name">Emily Johnson</span>
+        </div><span class="read-time">7 min read</span>
+       </div>
+      </div>
+     </div><!-- Article 5 -->
+     <div class="article-card">
+      <div class="article-image-wrapper"><img src="images/6.webp" alt="Article" class="article-image" onerror="this.style.display='none'">
+      </div>
+      <div class="article-content">
+       <div class="article-category">
+        HOME IMPROVEMENT
+       </div>
+       <h3 class="article-title">10 Home Renovations That Add the Most Value</h3>
+       <p class="article-excerpt">Maximize your ROI with these high-impact renovations that buyers love and that significantly boost your home's value.</p>
+       <div class="article-footer">
+        <div class="author-info">
+         <div class="author-avatar">
+          👤
+         </div><span class="author-name">David Thompson</span>
+        </div><span class="read-time">9 min read</span>
+       </div>
+      </div>
+     </div><!-- Article 6 -->
+     <div class="article-card">
+      <div class="article-image-wrapper"><img src="images/7.webp" alt="Article" class="article-image" onerror="this.style.display='none'">
+      </div>
+      <div class="article-content">
+       <div class="article-category">
+        LEGAL ADVICE
+       </div>
+       <h3 class="article-title">Common Legal Pitfalls When Buying Property</h3>
+       <p class="article-excerpt">Protect yourself from costly mistakes. Learn about common legal issues and how to avoid them during your property purchase.</p>
+       <div class="article-footer">
+        <div class="author-info">
+         <div class="author-avatar">
+          👤
+         </div><span class="author-name">Lisa Anderson</span>
+        </div><span class="read-time">11 min read</span>
+       </div>
+      </div>
+     </div><!-- Article 7 -->
+     <div class="article-card">
+      <div class="article-image-wrapper"><img src="images/8.webp" alt="Article" class="article-image" onerror="this.style.display='none'">
+      </div>
+      <div class="article-content">
+       <div class="article-category">
+        BUYING GUIDE
+       </div>
+       <h3 class="article-title">The Complete Home Inspection Checklist</h3>
+       <p class="article-excerpt">Don't skip the inspection! Our comprehensive checklist ensures you know exactly what to look for before making an offer.</p>
+       <div class="article-footer">
+        <div class="author-info">
+         <div class="author-avatar">
+          👤
+         </div><span class="author-name">Robert Lee</span>
+        </div><span class="read-time">8 min read</span>
+       </div>
+      </div>
+     </div><!-- Article 8 -->
+     <div class="article-card">
+      <div class="article-image-wrapper"><img src="images/9.webp" alt="Article" class="article-image" onerror="this.style.display='none'">
+      </div>
+      <div class="article-content">
+       <div class="article-category">
+        MARKET TRENDS
+       </div>
+       <h3 class="article-title">How Remote Work is Reshaping Real Estate Demand</h3>
+       <p class="article-excerpt">The remote work revolution is changing where and how people buy homes. Discover the new trends shaping the market.</p>
+       <div class="article-footer">
+        <div class="author-info">
+         <div class="author-avatar">
+          👤
+         </div><span class="author-name">Amanda White</span>
+        </div><span class="read-time">7 min read</span>
+       </div>
+      </div>
+     </div><!-- Article 9 -->
+     <div class="article-card">
+      <div class="article-image-wrapper"><img src="images/10.webp" alt="Article" class="article-image" onerror="this.style.display='none'">
+      </div>
+      <div class="article-content">
+       <div class="article-category">
+        SELLING TIPS
+       </div>
+       <h3 class="article-title">Pricing Your Home Right: A Seller's Guide</h3>
+       <p class="article-excerpt">Set the perfect asking price with our data-driven approach to home valuation and competitive market analysis.</p>
+       <div class="article-footer">
+        <div class="author-info">
+         <div class="author-avatar">
+          👤
+         </div><span class="author-name">Chris Martinez</span>
+        </div><span class="read-time">6 min read</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Newsletter Section -->
+  <section class="newsletter-section">
+   <div class="newsletter-container">
+    <h2 class="newsletter-title">Stay Updated</h2>
+    <p class="newsletter-description">Subscribe to our newsletter and get the latest real estate insights, market trends, and expert tips delivered straight to your inbox every week.</p>
+    
+    </form>
+   </div>
+  </section><!-- Footer -->
+  <footer class="footer">
+   <div class="footer-content">
+    <div class="footer-section">        <a href="index.html"><img src="images/logo.webp" alt="Stackly Logo" class="footer-logo" onerror="this.style.display='none'"></a>
+     <p>Your trusted partner in luxury real estate. We deliver excellence in every transaction and exceed expectations with personalized service.</p>
+     <div class="footer-social">
+      <a href="404-1.html" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a href="404-1.html" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a href="404-1.html" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+      <a href="404-1.html" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12.713l-11.985-9.713h23.971l-11.986 9.713zm-5.425-1.822l-6.575-5.329v12.501l6.575-7.172zm10.85 0l6.575 7.172v-12.501l-6.575 5.329zm-1.557 1.261l-3.868 3.135-3.868-3.135-8.11 8.848h23.956l-8.11-8.848z"/></svg></a>
+     </div>
+    </div>
+    <div class="footer-section">
+     <h3>Quick Links</h3><a href="index.html">Home</a> <a href="about.html">About Us</a> <a href="services.html">Services</a> <a href="blog.html" class="active">Blog</a> <a href="login.html">Login</a>
+    </div>
+    <div class="footer-section">
+     <h3>Properties</h3><a href="404-1.html">Residential</a> <a href="404-1.html">Commercial</a> <a href="404-1.html">Luxury Estates</a> <a href="404-1.html">Rentals</a> <a href="404-1.html">Investment</a> <a href="404-1.html">Vacation Homes</a>
+    </div>
+    <div class="footer-section">
+     <h3>Contact Us</h3>
+     <p>📧 info@luxuryrealty.com</p>
+     <p>📱 +1 (555) 123-4567</p>
+     <p>📍 Aiswrya Complex, gandhipuram, coimbatore, tamilnadu</p>
+    <p>🕒 Mon-Fri: 9AM - 6PM<br>
+      Sat-Sun: 10AM - 4PM</p>
+    </div>
+    <div class="footer-section">
+     <h3>Location</h3>
+     <a class="footer-map-link" href="https://maps.app.goo.gl/Vf1UaSUQKnCSSc9b7" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <p id="footerCopyright">© 2024 Stackly. All rights reserved. | <a href="404-1.html" style="color: #4ecdc4;">Privacy Policy</a> | <a href="404-1.html" style="color: #4ecdc4;">Terms of Service</a></p>
+   </div>
+  </footer>
+  <script>
+        const defaultConfig = {
+            hero_title: "Real Estate Blog",
+            hero_subtitle: "Insights, Tips & Market Trends",
+            featured_title: "The Ultimate Guide to Buying Your First Home in 2024",
+            footer_copyright: "© 2024 Stackly. All rights reserved. | Privacy Policy | Terms of Service",
+            background_color: "#0a0a0a",
+            primary_color: "#4ecdc4",
+            secondary_color: "#ff6b6b",
+            text_color: "#ffffff",
+            accent_color: "#ffe66d",
+            font_family: "Segoe UI",
+            font_size: 16
+        };
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseSize = config.font_size || defaultConfig.font_size;
+            const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.body.style.fontSize = `${baseSize}px`;
+
+            const heroTitle = document.getElementById('heroTitle');
+            if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+
+            const heroSubtitle = document.getElementById('heroSubtitle');
+            if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+
+            const featuredTitle = document.getElementById('featuredTitle');
+            if (featuredTitle) featuredTitle.textContent = config.featured_title || defaultConfig.featured_title;
+
+            const footerCopyright = document.getElementById('footerCopyright');
+            if (footerCopyright) footerCopyright.textContent = config.footer_copyright || defaultConfig.footer_copyright;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            window.elementSdk.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            config.primary_color = value;
+                            window.elementSdk.setConfig({ primary_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            config.secondary_color = value;
+                            window.elementSdk.setConfig({ secondary_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            window.elementSdk.setConfig({ text_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            window.elementSdk.setConfig({ accent_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        config.font_family = value;
+                        window.elementSdk.setConfig({ font_family: value });
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (value) => {
+                        config.font_size = value;
+                        window.elementSdk.setConfig({ font_size: value });
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["featured_title", config.featured_title || defaultConfig.featured_title],
+                ["footer_copyright", config.footer_copyright || defaultConfig.footer_copyright]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+
+
+        // Category filter
+        document.querySelectorAll('.category-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                document.querySelectorAll('.category-tag').forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.querySelector('.search-btn');
+
+        searchBtn.addEventListener('click', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            if (searchTerm) {
+                console.log('Searching for:', searchTerm);
+            }
+        });
+
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const searchTerm = searchInput.value.toLowerCase();
+                if (searchTerm) {
+                    console.log('Searching for:', searchTerm);
+                }
+            }
+        });
+
+        // Newsletter form
+        const newsletterForm = document.getElementById('newsletterForm');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.textContent = '✓ Successfully subscribed!';
+            successMsg.style.cssText = 'position: fixed; top: 100px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #4ecdc4, #44a5a5); color: white; padding: 1rem 2rem; border-radius: 50px; box-shadow: 0 10px 30px rgba(78, 205, 196, 0.5); z-index: 9999; font-weight: 600;';
+            document.body.appendChild(successMsg);
+            
+            setTimeout(() => {
+                window.location.href = '404-1.html';
+            }, 800);
+            
+            e.target.reset();
+        });
+
+        // Article card click
+        document.querySelectorAll('.article-card, .featured-article').forEach(card => {
+            card.addEventListener('click', () => {
+                console.log('Article clicked');
+            });
+        });
+
+        // Redirect buttons to 404 page (footer links work normally)
+        document.addEventListener('DOMContentLoaded', () => {
+            // Redirect all buttons except mobile toggle
+            document.querySelectorAll('.btn, button:not(#mobileToggle)').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404-1.html';
+                });
+            });
+
+            // Redirect category filter tags
+            document.querySelectorAll('.category-tag').forEach(tag => {
+                tag.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404-1.html';
+                });
+            });
+
+            // Redirect social media links only
+            document.querySelectorAll('.social-icon, .footer-social a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404-1.html';
+                });
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+ </body>
+</html>
